@@ -1,0 +1,92 @@
+# OS generated files
+Thumbs.db
+Desktop.ini
+
+# Windows image file caches
+ehthumbs.db
+
+# VS Code
+.vscode/
+.vscode-test/
+.history/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.env
+.env.*
+.python-version
+.pytest_cache/
+
+# Node.js
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+package-lock.json
+pnpm-lock.yaml
+yarn.lock
+
+# Kubernetes
+*.kubeconfig
+.kube/
+.kube/cache/
+.kube/http-cache/
+.kubectl/
+
+# Helm
+*.tgz
+charts/
+helmfile.d/
+secrets.yaml
+
+# Ollama local artifacts
+ollama.db
+*.olm
+*.log
+ollama-output/
+
+# Logs
+*.log
+logs/
+*.log.*
+
+# Temporary files
+*.tmp
+*.temp
+*.swp
+*.swo
+*.bak
+*.orig
+*.cache
+*.pid
+*.seed
+
+# Screenshots / image cache
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.svg
+*.webp
+screenshots/
+docs/screenshots/*.png
+docs/screenshots/*.jpg
+
+# Markdown preview / editor temp files
+*.lock
+*.tmp.md
+*.temp.md
+*.mmd
+
+# Ignore IDE and editor backups
+*.DS_Store
+*.sublime-workspace
+*.sublime-project
+*.idea/
+*.vscode/
+
+# Keep repository clean: do not ignore tracked files.
