@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: selector-demo
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: selector-demo
+  template:
+    metadata:
+      labels:
+        app: selector-demo
+    spec:
+      containers:
+        - name: app
+          image: nginx:stable
+          ports:
+            - containerPort: 80
