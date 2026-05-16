@@ -100,6 +100,10 @@ add-MCPs-lab/
 
 │   │   └── README.md
 
+│   ├── diagrams/
+
+│   │   └── README.md
+
 ├── .gitignore
 
 ├── CONTRIBUTING.md
@@ -115,6 +119,12 @@ add-MCPs-lab/
 A dedicated screenshot documentation section is available in `docs/screenshots/README.md`.
 
 This section outlines the expected screenshot filenames and the type of before/after remediation evidence to capture for each lab scenario.
+
+\## Troubleshooting Diagrams
+
+A dedicated diagram documentation section is available in `docs/diagrams/README.md`.
+
+This section contains Mermaid troubleshooting diagrams for each Kubernetes lab, including failure state, investigation commands, root cause, remediation, and validation.
 
 \## Local Setup
 
