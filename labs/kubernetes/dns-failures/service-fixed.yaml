@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: missing-service
+  labels:
+    app: dns-failure-demo
+spec:
+  selector:
+    app: dns-failure-demo
+  ports:
+    - name: http
+      port: 80
+      targetPort: 80

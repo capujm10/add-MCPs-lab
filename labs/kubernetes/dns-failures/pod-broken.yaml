@@ -1,0 +1,22 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: dns-failure-demo
+  labels:
+    app: dns-failure-demo
+spec:
+  restartPolicy: Never
+  containers:
+    - name: dns-test
+      image: busybox:1.36.1
+      command:
+        - /bin/sh
+        - -c
+        - |
+          echo "Starting DNS test"
+          nslookup missing-service.default.svc.cluster.local 2>&1 | tee /tmp/dns.out
+          if grep -q "NXDOMAIN\|can't find\|can't resolve" /tmp/dns.out; then
+            echo "fatal: DNS name does not exist"
+            exit 53
+          fi
+          echo "DNS resolution succeeded"
