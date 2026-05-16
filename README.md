@@ -94,6 +94,12 @@ add-MCPs-lab/
 
 │   └── ...
 
+├── docs/
+
+│   ├── screenshots/
+
+│   │   └── README.md
+
 ├── .gitignore
 
 ├── CONTRIBUTING.md
@@ -103,6 +109,12 @@ add-MCPs-lab/
 ```
 
 
+
+\## Troubleshooting Screenshots
+
+A dedicated screenshot documentation section is available in `docs/screenshots/README.md`.
+
+This section outlines the expected screenshot filenames and the type of before/after remediation evidence to capture for each lab scenario.
 
 \## Local Setup
 
