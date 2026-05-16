@@ -126,6 +126,15 @@ A dedicated diagram documentation section is available in `docs/diagrams/README.
 
 This section contains Mermaid troubleshooting diagrams for each Kubernetes lab, including failure state, investigation commands, root cause, remediation, and validation.
 
+## CI Validation
+
+A lightweight validation workflow is defined in `.github/workflows/validate.yml`.
+
+It runs on `push` and `pull_request`, with jobs for:
+- YAML syntax validation
+- Markdown formatting and local Markdown link checking
+- Kubernetes manifest validation via `kubectl apply --dry-run=client`
+
 \## Local Setup
 
 
