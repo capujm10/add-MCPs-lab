@@ -104,6 +104,8 @@ add-MCPs-lab/
 
 │   │   └── README.md
 
+│   ├── runbook.md
+
 ├── .gitignore
 
 ├── CONTRIBUTING.md
@@ -125,6 +127,11 @@ This section outlines the expected screenshot filenames and the type of before/a
 A dedicated diagram documentation section is available in `docs/diagrams/README.md`.
 
 This section contains Mermaid troubleshooting diagrams for each Kubernetes lab, including failure state, investigation commands, root cause, remediation, and validation.
+
+## Operational Documentation
+
+- `CONTRIBUTING.md` — contribution guidelines for adding new labs and documentation.
+- `docs/runbook.md` — standard troubleshooting runbook template with symptoms, impact, evidence collection, kubectl commands, root cause, remediation, validation, and lessons learned.
 
 ## CI Validation
 
