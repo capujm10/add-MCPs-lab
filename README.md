@@ -106,6 +106,22 @@ add-MCPs-lab/
 
 │   ├── runbook.md
 
+├── monitoring/
+
+│   ├── prometheus/
+
+│   │   └── README.md
+
+│   ├── grafana/
+
+│   │   └── README.md
+
+│   ├── loki/
+
+│   │   └── README.md
+
+│   └── README.md
+
 ├── .gitignore
 
 ├── CONTRIBUTING.md
@@ -127,6 +143,16 @@ This section outlines the expected screenshot filenames and the type of before/a
 A dedicated diagram documentation section is available in `docs/diagrams/README.md`.
 
 This section contains Mermaid troubleshooting diagrams for each Kubernetes lab, including failure state, investigation commands, root cause, remediation, and validation.
+
+## Future Observability Expansion
+
+The `monitoring/` directory defines a lightweight observability stack structure for future implementation.
+
+- `monitoring/prometheus/` — metrics collection and scrape configuration guidance.
+- `monitoring/grafana/` — dashboard definitions and visualization plans.
+- `monitoring/loki/` — centralized log aggregation and query intent.
+
+These placeholders document architecture goals without deploying anything yet.
 
 ## Operational Documentation
 
