@@ -1,0 +1,63 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: crashloop-demo
+  namespace: crashloop-lab
+  labels:
+    app.kubernetes.io/name: crashloop-demo
+    app.kubernetes.io/component: intentionally-broken-workload
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: crashloop-demo
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: crashloop-demo
+        app.kubernetes.io/component: intentionally-broken-workload
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65532
+        runAsGroup: 65532
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: app
+          image: busybox:1.36.1
+          imagePullPolicy: IfNotPresent
+          command:
+            - /bin/sh
+            - -c
+            - |
+              echo "crashloop-demo starting"
+              echo "APP_MODE=${APP_MODE:-missing}"
+              if [ -z "${REQUIRED_SETTING:-}" ]; then
+                echo "fatal: REQUIRED_SETTING is missing"
+                exit 42
+              fi
+              echo "fixed: REQUIRED_SETTING=$REQUIRED_SETTING"
+              while true; do
+                echo "healthy $(date -Iseconds)"
+                sleep 30
+              done
+          env:
+            - name: APP_MODE
+              valueFrom:
+                configMapKeyRef:
+                  name: crashloop-app-config
+                  key: APP_MODE
+          resources:
+            requests:
+              cpu: 10m
+              memory: 16Mi
+            limits:
+              cpu: 100m
+              memory: 64Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+            readOnlyRootFilesystem: true

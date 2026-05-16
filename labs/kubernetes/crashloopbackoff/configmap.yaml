@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: crashloop-app-config
+  namespace: crashloop-lab
+  labels:
+    app.kubernetes.io/name: crashloopbackoff-lab
+data:
+  APP_MODE: "lab"
+  REQUIRED_SETTING: "present-after-fix"
